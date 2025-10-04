@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logic Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+      padding: 40px;
+    }
+    h1 {
+      color: #222;
+    }
+    .topic {
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Logic Learning Hub</h1>
+  <div id="content" class="topic">Loading topic...</div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    // Get the topic from Telegram
+    const topic = tg.initDataUnsafe?.start_param || "default";
+
+    // Display topic-specific content
+    let message = "";
+    switch (topic) {
+      case "philosophy":
+        message = "📘 Welcome to the Philosophy section! Here you’ll explore deep questions about existence, knowledge, and ethics.";
+        break;
+      case "reasoning":
+        message = "🧩 Welcome to Logical Reasoning! Learn how to think clearly, analyze arguments, and draw valid conclusions.";
+        break;
+      case "fallacy":
+        message = "⚖️ Welcome to Fallacies! Understand common reasoning errors and how to avoid them in debates and discussions.";
+        break;
+      default:
+        message = "Welcome to Logic! Choose a topic from your Telegram bot.";
+    }
+
+    document.getElementById("content").innerText = message;
+  </script>
+</body>
+</html>
